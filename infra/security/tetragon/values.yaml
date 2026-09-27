@@ -1,0 +1,14 @@
+extraHostPathMounts:
+  - name: sys-kernel-tracing
+    mountPath: /sys/kernel/tracing
+
+tetragon:
+  clusterName: "k8s-cluster"
+  prometheus:
+    serviceMonitor:
+      enabled: true
+
+tetragonOperator:
+  prometheus:
+    serviceMonitor:
+      enabled: true

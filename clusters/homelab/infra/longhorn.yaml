@@ -4,7 +4,7 @@ metadata:
   name: longhorn
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "-14"
+    argocd.argoproj.io/sync-wave: "-20"
 spec:
   project: default
   source:
@@ -16,8 +16,8 @@ spec:
     namespace: longhorn-system
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      prune: false
+      selfHeal: false
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
