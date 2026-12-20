@@ -3,10 +3,13 @@ kind: Gateway
 metadata:
   name: meu-gateway-dualstack
   namespace: default
-  labels:
-    bgp-advertise: "true"
+  #labels:
+  #  bgp-advertise: "true"
 spec:
   gatewayClassName: cilium
+  infrastructure:
+    labels:
+      bgp-advertise: "true"
   addresses:
   #- type: IPAddress
   #  value: "192.168.0.240"
