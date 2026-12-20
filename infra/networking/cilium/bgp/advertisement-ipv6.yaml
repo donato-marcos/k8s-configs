@@ -11,8 +11,10 @@ spec:
       addresses:
       - LoadBalancerIP
     selector:
-      matchExpressions:
-      - key: io.kubernetes.service.name
-        operator: NotIn
-        values:
-        - dummy-service-value
+      matchLabels:
+        bgp-advertise: "true"
+      #matchExpressions:
+      #- key: io.kubernetes.service.name
+      #  operator: NotIn
+      #  values:
+      #  - dummy-service-value
