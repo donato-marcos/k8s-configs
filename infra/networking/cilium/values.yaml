@@ -16,10 +16,10 @@ cgroup:
 cluster:
   id: 1
   name: k8s-cluster
-dashboards:
-  enabled: true
-  label: grafana_dashboard
-  labelValue: "1"
+#dashboards:
+#  enabled: true
+#  label: grafana_dashboard
+#  labelValue: "1"
 directRoutingSkipUnreachable: false
 enableIPv4BIGTCP: true
 enableIPv4Masquerade: true
@@ -32,8 +32,8 @@ envoy:
   prometheus:
     enabled: true
     port: "9964"
-    serviceMonitor:
-      enabled: true
+#    serviceMonitor:
+#      enabled: true
   securityContext:
     capabilities:
       envoy:
@@ -60,12 +60,12 @@ hubble:
     - icmp
     - httpV2
     port: 9965
-    serviceMonitor:
-      enabled: true
-    dashboards:
-      enabled: true
-      label: grafana_dashboard
-      labelValue: "1"
+#    serviceMonitor:
+#      enabled: true
+#    dashboards:
+#      enabled: true
+#      label: grafana_dashboard
+#      labelValue: "1"
   peerService:
     clusterDomain: cluster.local
   relay:
@@ -73,8 +73,8 @@ hubble:
     prometheus:
       enabled: true
       port: 9966
-      serviceMonitor:
-        enabled: true
+#      serviceMonitor:
+#        enabled: true
   tls:
     enabled: false
   ui:
@@ -115,18 +115,18 @@ operator:
     metricsService: true
     enabled: true
     port: 9963
-    serviceMonitor:
-      enabled: true
-  dashboards:
-    enabled: true
-    label: grafana_dashboard
-    labelValue: "1"
+#    serviceMonitor:
+#      enabled: true
+#  dashboards:
+#    enabled: true
+#    label: grafana_dashboard
+#    labelValue: "1"
 prometheus:
   metricsService: true
   enabled: true
   port: 9962
-  serviceMonitor:
-    enabled: true
+#  serviceMonitor:
+#    enabled: true
 routingMode: native
 securityContext:
   capabilities:
