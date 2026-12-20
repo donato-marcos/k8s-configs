@@ -12,7 +12,7 @@ spec:
       - LoadBalancerIP
     selector:
       matchLabels:
-        bgp-advertise: true
+        bgp-advertise: "true"
       #matchExpressions:
       #- key: io.kubernetes.service.name
       #  operator: NotIn
