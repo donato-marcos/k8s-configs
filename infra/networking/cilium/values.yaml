@@ -16,6 +16,7 @@ cgroup:
 cluster:
   id: 1
   name: k8s-cluster
+devices: "eth0,eth1"
 #dashboards:
 #  enabled: true
 #  label: grafana_dashboard
@@ -40,9 +41,9 @@ envoy:
       - NET_ADMIN
       - SYS_ADMIN
       keepCapNetBindService: true
-extraConfig:
-  enable-ipv6-ndp: "true"
-  ipv6-mcast-device: eth1
+#extraConfig:
+#  enable-ipv6-ndp: "true"
+#  ipv6-mcast-device: eth1
 gatewayAPI:
   enabled: true
   gatewayClass:
@@ -80,14 +81,14 @@ hubble:
   ui:
     enabled: true
 ipam:
-  mode: kubernetes
-#  operator:
-#    clusterPoolIPv4MaskSize: 24
-#    clusterPoolIPv4PodCIDRList:
-#    - 10.244.0.0/16
-#    clusterPoolIPv6MaskSize: 64
-#    clusterPoolIPv6PodCIDRList:
-#    - fd00:10:244::/56
+  mode: "cluster-pool"
+  operator:
+    clusterPoolIPv4MaskSize: 24
+    clusterPoolIPv4PodCIDRList:
+      - 10.244.0.0/16
+    clusterPoolIPv6MaskSize: 64
+    clusterPoolIPv6PodCIDRList:
+      - fd00:10:244::/56
 ipv4:
   enabled: true
 ipv4NativeRoutingCIDR: 10.244.0.0/16

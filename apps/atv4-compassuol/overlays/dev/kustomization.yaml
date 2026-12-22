@@ -24,6 +24,6 @@ patches:
 # Configurações específicas de DEV
 images:
   - name: aesthar/atv4_frontend
-    newTag: v2.1.0
+    newTag: v2.1.5-alpine-slim
   - name: aesthar/atv4_backend
-    newTag: v2.1.0
+    newTag: v2.1.4-alpine
